@@ -1,0 +1,62 @@
+# Day 1 – Introduction to AI Agents
+
+**Date:** 21 December 2026
+
+## 1. What is an AI Agent?
+
+An AI agent is an intelligent system that uses an LLM, tools and decision-making abilities to complete a specific goal.
+
+## 2. Chatbot vs AI Agent
+
+A chatbot mainly answers questions, whereas an AI agent can use tools and perform actions to achieve a goal.
+
+## 3. AI, ML, DL and Generative AI
+
+### Artificial Intelligence (AI)
+- Google Assistant
+- Self-driving cars
+
+### Machine Learning (ML)
+- Spam detection
+- House price prediction
+
+### Deep Learning (DL)
+- Face recognition
+- Speech recognition
+
+### Generative AI (Genia)
+- Chat GPT
+- AI image generation
+
+## 4. What is an LLM?
+
+LLM stands for Large Language Model. It predicts the next token based on the previous tokens and the available context.
+
+## 5. How LLMs are trained
+
+1. Pre-training
+2. Instruction tuning
+3. Human feedback (RLHF)
+
+## 6. Tokens and Context Window
+
+Tokens are small pieces of text processed by a language model. A context window is the amount of information the model can consider in one interaction.
+
+## 7. AI Hallucination
+
+Hallucination occurs when AI generates incorrect or made-up information.
+
+### My Hallucination Experiment
+
+- Question asked: [Write your question]
+- AI response: [Write the actual response]
+- Verified information: [Write the information from the official source]
+- Result: [Correct / Incorrect / Unverified]
+
+## 8. My Observation
+
+I learned the difference between AI, ML, DL, Generative AI, chatbots and AI agents. I also understood how LLMs generate text and why AI responses should be verified.
+
+## 9. Day 1 Status
+
+Completed the theoretical learning and practical activities for Day 1.
