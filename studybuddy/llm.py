@@ -1,25 +1,32 @@
+
+import os
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
+from langchain_ollama import ChatOllama
 
 load_dotenv()
 
-def get_llm(temperature=0.3):
-    llm = ChatGroq(
-        model="openai/gpt-oss-120b",
-        temperature=temperature,
-        max_tokens=512
-    )
-    return llm
 
+def get_llm():
 
-if __name__ == "__main__":
+    provider = os.getenv("LLM_PROVIDER", "groq").strip().lower()
 
-    llm = get_llm()
+    if provider == "groq":
 
-    reply = llm.invoke([
-        ("system", "You are a patient teacher for absolute beginners."),
-        ("human", "Explain what an LLM is in 3 short lines.")
-    ])
+        return ChatGroq(
+            model="openai/gpt-oss-120b",
+            temperature=0
+        )
 
-    print("\nAI Reply:")
-    print(reply.content)
+    elif provider == "ollama":
+
+        return ChatOllama(
+            model="llama3.2",
+            temperature=0
+        )
+
+    else:
+
+        raise ValueError(
+            "LLM_PROVIDER must be groq or ollama"
+        )
