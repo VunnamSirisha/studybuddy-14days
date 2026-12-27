@@ -1,50 +1,65 @@
 
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StrOutputParser
-
 from studybuddy.llm import get_llm
-
-from studybuddy.schemas import (
-    FlashcardSet,
-    QuizSet
-)
+from studybuddy.schemas import FlashcardSet
 
 
+# Initialize LLM
 llm = get_llm()
 
 
-# DAY 4: Prompt Templates
+# DAY 3: Generate a study explanation
+def generate_explanation(topic):
 
-explain_prompt = ChatPromptTemplate.from_messages([
-    ("system", "You explain topics to a {level} learner in under 120 words."),
-    ("human", "Explain {topic}.")
-])
+    prompt = f"""
+    Explain {topic} in simple beginner-friendly language.
 
-explain_chain = explain_prompt | llm | StrOutputParser()
+    Include:
+    1. Meaning
+    2. Important concepts
+    3. A simple example
+    4. Real-world applications
+    """
+
+    response = llm.invoke(prompt)
+
+    return response.content
 
 
-points_prompt = ChatPromptTemplate.from_template(
-    "Turn this explanation into exactly 3 short revision bullet points:\n\n{text}"
-)
+# DAY 4: Generate a study summary
+def generate_summary(topic):
 
-study_chain = (
-    explain_chain
-    | (lambda text: {"text": text})
-    | points_prompt
-    | llm
-    | StrOutputParser()
-)
+    prompt = f"""
+    Create a simple study summary about {topic}.
+
+    Include:
+    1. Main points
+    2. Important definitions
+    3. Key concepts
+    4. Short conclusion
+
+    Use beginner-friendly language.
+    """
+
+    response = llm.invoke(prompt)
+
+    return response.content
 
 
 # DAY 5: Generate Flashcards
-
 def make_flashcards(topic):
 
     card_maker = llm.with_structured_output(FlashcardSet)
 
     result = card_maker.invoke(
-        f"Create exactly 5 beginner flashcards about {topic}. "
-        "Each flashcard must have a short question and a correct answer."
+        f"""
+        Create exactly 5 beginner-friendly flashcards about {topic}.
+
+        Each flashcard must contain:
+        - A short question
+        - A correct and simple answer
+
+        Make all answers easy to understand.
+        """
     )
 
     if len(result.cards) != 5:
@@ -52,29 +67,3 @@ def make_flashcards(topic):
 
     return result
 
-
-# DAY 5: Generate Quiz
-
-def make_quiz(topic):
-
-    quiz_maker = llm.with_structured_output(QuizSet)
-
-    result = quiz_maker.invoke(
-        f"Create exactly 3 beginner multiple-choice questions about {topic}. "
-        "Each question must have exactly 4 different options. "
-        "The correct_index must be between 0 and 3. "
-        "Use zero-based indexing."
-    )
-
-    if len(result.questions) != 3:
-        raise ValueError("Expected exactly 3 quiz questions")
-
-    for question in result.questions:
-
-        if len(question.options) != 4:
-            raise ValueError("Each question must have exactly 4 options")
-
-        if not 0 <= question.correct_index <= 3:
-            raise ValueError("Invalid correct answer index")
-
-    return result
