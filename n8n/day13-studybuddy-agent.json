@@ -1,0 +1,157 @@
+{
+  "name": "StudyBuddy Day 13 - Autonomous AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -272,
+        -48
+      ],
+      "id": "2a96a064-1099-4541-b31b-a469d53ead89",
+      "name": "When chat message received",
+      "webhookId": "34b33032-a710-4513-92cd-fa1e3d0d9c30"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -48,
+        -48
+      ],
+      "id": "dbc5bf5d-9ee9-43cb-8579-e7cbed74b931",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        160
+      ],
+      "id": "5b80ed9f-7404-4955-a519-048d6ba64de0",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "OipC0HMmvECv76Mg",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -32,
+        160
+      ],
+      "id": "18680018-4757-42d9-9943-e7d5a97867ee",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        112,
+        160
+      ],
+      "id": "05d9631e-95e7-4aee-b01b-cba88d6ccc16",
+      "name": "Wikipedia",
+      "notes": "Search Wikipedia for background facts, historical information and important dates"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        208,
+        256
+      ],
+      "id": "64433188-f7d1-4316-b427-a0298d3cb475",
+      "name": "Calculator"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a8eea466-614c-43ff-8b43-43c48be4cead",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "33f4456b137bad8daf44629064e358651572f8c0509e99cb663be9a41e5f8666"
+  },
+  "nodeGroups": [],
+  "id": "jmbxHMD54Zh0Ze43",
+  "tags": []
+}
